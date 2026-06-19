@@ -3,6 +3,7 @@ frontend/dist/
 runtime_logs/
 package/
 .netlify/
+*.zip
 
 backend/__pycache__/
 backend/app/__pycache__/
