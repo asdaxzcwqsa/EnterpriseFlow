@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+sqlmodel
+httpx
+pydantic
+python-multipart
+scikit-learn
+pypdf
