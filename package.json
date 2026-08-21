@@ -1,0 +1,8 @@
+{
+  "name": "enterpriseflow-netlify-runtime",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "11.0.1"
+  }
+}

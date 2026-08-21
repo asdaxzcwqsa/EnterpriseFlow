@@ -66,6 +66,13 @@ class EnterpriseFlowAppTests(unittest.TestCase):
         self.assertEqual(status_response.status_code, 200)
         self.assertEqual(status_response.json()["status"], "running")
 
+        advance = self.client.post(f"/tasks/{task_id}/steps/0/complete")
+        self.assertEqual(advance.status_code, 200)
+        self.assertEqual(advance.json()["task"]["current_step_index"], 1)
+
+        skipped_step = self.client.post(f"/tasks/{task_id}/steps/2/complete")
+        self.assertEqual(skipped_step.status_code, 409)
+
         agent = self.client.post("/chat/agent", json={"message": "任务 1 现在到哪一步了？"})
         self.assertEqual(agent.status_code, 200)
         self.assertIn("intent", agent.json())

@@ -48,7 +48,6 @@ export async function request(path, options = {}) {
 
     return payload;
   } catch (error) {
-    console.error(`[API] ${path} request failed`, error);
     throw error;
   }
 }
@@ -131,6 +130,28 @@ export async function fetchTasks() {
   );
 
   return { items: detailedTasks };
+}
+
+export async function createTask(flowType, title) {
+  return request("/tasks", {
+    method: "POST",
+    body: JSON.stringify({
+      flow_type: flowType,
+      ...(title ? { title } : {}),
+    }),
+  });
+}
+
+export async function fetchTaskDetail(taskId) {
+  return request(`/tasks/${taskId}`, { method: "GET" });
+}
+
+export async function fetchTaskStatus(taskId) {
+  return request(`/tasks/${taskId}/status`, { method: "GET" });
+}
+
+export async function completeTaskStep(taskId, stepIndex) {
+  return request(`/tasks/${taskId}/steps/${stepIndex}/complete`, { method: "POST" });
 }
 
 export async function fetchConversationLogs(conversationId) {

@@ -79,11 +79,29 @@ class TaskService:
             )
 
         task, steps = self.get_task(session, task_id)
+        if task.status == "success":
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="该任务已经完成，不能重复推进。",
+            )
+
+        if step_index != task.current_step_index:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="请按当前步骤顺序推进任务，不能跳过当前步骤。",
+            )
+
         current_step = next((step for step in steps if step.step_index == step_index), None)
         if not current_step:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="步骤不存在。",
+            )
+
+        if current_step.status == "success":
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="当前步骤已经完成，不能重复提交。",
             )
 
         current_step.status = "success"
